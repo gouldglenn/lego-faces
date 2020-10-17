@@ -1,0 +1,111 @@
+﻿id;size;exact_color;family_color;R;G;B;Price;Type;Active
+4113915/3005;1x1;Brick Yellow;Reddish Brown;176;162;110;0.07;Brick;1
+4109995/3004;1x2;Brick Yellow;Reddish Brown;176;162;110;0.1;Brick;1
+4162465/3622;1x3;Brick Yellow;Reddish Brown;176;162;110;0.14;Brick;1
+4112982/3009;1x6;Brick Yellow;Reddish Brown;176;162;110;0.24;Brick;1
+4112980/2453;1x1x5;Brick Yellow;Reddish Brown;176;162;110;0.24;Brick;1
+4159774/3008;1x8;Brick Yellow;Reddish Brown;176;162;110;0.27;Brick;1
+4211242/3005;1x1;Reddish Brown;Reddish Brown;85;43;21;0.07;Brick;1
+4211149/3004;1x2;Reddish Brown;Reddish Brown;85;43;21;0.1;Brick;1
+4211225/3010;1x4;Reddish Brown;Reddish Brown;85;43;21;0.15;Brick;1
+4226966/2453;1x1x5;Reddish Brown;Reddish Brown;85;43;21;0.24;Brick;1
+4211220/3622;1x3;Reddish Brown;Reddish Brown;85;43;21;0.14;Brick;1
+4211193/3009;1x6;Reddish Brown;Reddish Brown;85;43;21;0.24;Brick;1
+4222627/6112;1x12;Reddish Brown;Reddish Brown;85;43;21;0.38;Brick;1
+6057986/3005;1x1;Medium Nougat;Reddish Brown;157;113;79;0.07;Brick;1
+4656783/98283;1x2;Medium Nougat;Medium Nougat;157;113;79;0.14;Profile Brick;1
+6055309/15533;1x4;Medium Nougat;Medium Nougat;157;113;79;0.2;Profile Brick;1
+300823/3008;1x8;Bright Blue;Blue;35;95;174;0.27;Brick;1
+362223/3622;1x3;Bright Blue;Blue;35;95;174;0.14;Brick;1
+300423/3004;1x2;Bright Blue;Blue;35;95;174;0.1;Brick;1
+300523/3005;1x1;Bright Blue;Blue;35;95;174;0.07;Brick;1
+300923/3009;1x6;Bright Blue;Blue;35;95;174;0.24;Brick;1
+301023/3010;1x4;Bright Blue;Blue;35;95;174;0.15;Brick;1
+6004943/3004;1x2;Dark Azure;Blue;56;131;173;0.1;Brick;1
+4619652/3005;1x1;Medium Azure;Blue;96;161;187;0.07;Brick;1
+6036238/3010;1x4;Medium Azure;Blue;96;161;187;0.15;Brick;1
+6092674/3004;1x2;Medium Azure;Blue;96;161;187;0.1;Brick;1
+4179830/3005;1x1;Medium Blue;Blue;116;151;201;0.07;Brick;1
+4179833/3004;1x2;Medium Blue;Blue;116;151;201;0.1;Brick;1
+4163696/3010;1x4;Medium Blue;Blue;116;151;201;0.15;Brick;1
+6244910/35743;1x2;Tr. Light Blue;Blue;220;254;221;0.11;Brick;1
+4249891/3004;1x2;Earth Blue;Blue;36;61;102;0.1;Brick;1
+4264569/3010;1x4;Earth Blue;Blue;36;61;102;0.15;Brick;1
+4255413/3005;1x1;Earth Blue;Blue;36;61;102;0.07;Brick;1
+6217659/3004;1x2;Bright Bluish Green;Blue;38;167;164;0.1;Brick;1
+6213783/3622;1x4;Bright Bluish Green;Blue;38;167;164;0.15;Brick;1
+6084028/3005;1x1;Medium Lilac;Lilac;89;67;144;0.07;Brick;1
+6104154/3004;1x2;Medium Lilac;Lilac;89;67;144;0.1;Brick;1
+4651903/3005;1x2;Medium Lavender;Lilac;140;97;162;0.07;Brick;1
+4173805/3005;1x1;Bright Orange;Bright Orange;217;125;41;0.07;Brick;1
+4121739/3004;1x2;Bright Orange;Bright Orange;217;125;41;0.1;Brick;1
+4118827/3010;1x4;Bright Orange;Bright Orange;217;125;41;0.15;Brick;1
+6022035/3005;1x1;Bright Reddish Violet;Purple;141;59;123;0.07;Brick;1
+4519195/3004;1x2;Bright Reddish Violet;Purple;141;59;123;0.1;Brick;1
+4286050/3005;1x1;Light Purple;Purple;239;149;198;0.07;Brick;1
+4517993/3004;1x2;Light Purple;Purple;239;149;198;0.1;Brick;1
+4518890/3010;1x4;Light Purple;Purple;239;149;198;0.15;Brick;1
+4621545/3004;1x2;Bright Purple;Purple;213;53;159;0.1;Brick;1
+4621542/3010;1x4;Bright Purple;Purple;213;53;159;0.15;Brick;1
+300524/3005;1x1;Bright Yellow;Yellow;243;195;0;0.07;Brick;1
+300424/3004;1x2;Bright Yellow;Yellow;243;195;0;0.1;Brick;1
+301024/3010;1x4;Bright Yellow;Yellow;243;195;0;0.15;Brick;1
+362224/3622;1x3;Bright Yellow;Yellow;243;195;0;0.14;Brick;1
+300924/3009;1x6;Bright Yellow;Yellow;243;195;0;0.24;Brick;1
+6036232/3010;1x4;Cool Yellow;Yellow;253;221;110;0.15;Brick;1
+6022083/3004;1x2;Cool Yellow;Yellow;253;221;110;0.1;Brick;1
+6003003/3004;1x2;Flame Yellowish Orange;Yellow;241;159;31;0.1;Brick;1
+6003004/3010;1x4;Flame Yellowish Orange;Yellow;241;159;31;0.15;Brick;1
+4220634/3005;1x1;Bright Yellowish Green;Dark Green;151;187;65;0.07;Brick;1
+4164022/3004;1x2;Bright Yellowish Green;Dark Green;151;187;65;0.1;Brick;1
+4234716/3010;1x4;Bright Yellowish Green;Dark Green;151;187;65;0.15;Brick;1
+4107736/3004;1x2;Dark Green;Dark Green;44;161;82;0.1;Brick;1
+4109679/3622;1x3;Dark Green;Dark Green;44;161;82;0.14;Brick;1
+4616581/3004;1x2;Sand Green;Dark Green;117;156;130;0.1;Brick;1
+4521948/3005;1x1;Sand Green;Dark Green;117;156;130;0.07;Brick;1
+6104578/3004;1x2;Spring Yellowish Green;Dark Green;186;198;132;0.1;Brick;1
+4245570/3004;1x2;Earth Green;Dark Green;50;83;56;0.1;Brick;1
+4245571/3010;1x4;Earth Green;Dark Green;50;83;56;0.15;Brick;1
+4541376/3005;1x1;New Dark Red;Red;132;48;63;0.07;Brick;1
+4539102/3004;1x2;New Dark Red;Red;132;48;63;0.1;Brick;1
+6052777/3010;1x4;New Dark Red;Red;132;48;63;0.15;Brick;1
+300521/3005;1x1;Bright Red;Red;188;5;5;0.07;Brick;1
+300421/3004;1x2;Bright Red;Red;188;5;5;0.1;Brick;1
+301021/3010;1x4;Bright Red;Red;188;5;5;0.15;Brick;1
+362221/3622;1x3;Bright Red;Red;188;5;5;0.14;Brick;1
+6244905/35743;1x2;Tr. Red;Red;241;151;146;0.11;Brick;1
+362201/3622;1x3;White;White;255;255;255;0.14;Brick;1
+300801/3008;1x8;White;White;255;255;255;0.27;Brick;1
+300901/3009;1x6;White;White;255;255;255;0.24;Brick;1
+6055541/14716;1x1x3;White;White;255;255;255;0.13;Brick;1
+246501/2465;1x16;White;White;255;255;255;0.5;Brick;1
+245401/2454;1x2x5;White;White;255;255;255;0.32;Brick;1
+300501/3005;1x1;White;White;255;255;255;0.07;Brick;1
+611201/6112;1x12;White;White;255;255;255;0.38;Brick;1
+611101/6111;1x10;White;White;255;255;255;0.32;Brick;1
+245301/2453;1x1x5;White;White;255;255;255;0.24;Brick;1
+4113261/3245;1x2x2;White;White;255;255;255;0.17;Brick;1
+300401/3004;1x2;White;White;255;255;255;0.1;Brick;1
+301001/3010;1x4;White;White;255;255;255;0.15;Brick;1
+611126/6111;1x10;Black;Black;0;0;0;0.32;Brick;1
+300526/3005;1x1;Black;Black;0;0;0;0.07;Brick;1
+362226/3622;1x3;Black;Black;0;0;0;0.14;Brick;1
+300426/3004;1x2;Black;Black;0;0;0;0.1;Brick;1
+301026/3010;1x4;Black;Black;0;0;0;0.15;Brick;1
+300826/3008;1x8;Black;Black;0;0;0;0.27;Brick;1
+300926/3009;1x6;Black;Black;0;0;0;0.28;Brick;1
+4618852/3245;1x2x2;Black;Black;0;0;0;0.17;Brick;1
+6000066/98283;1x2;Medium Stone Grey;Grey;146;146;146;0.14;Profile Brick;1
+4211392/3008;1x8;Medium Stone Grey;Grey;146;146;146;0.27;Brick;1
+4211428/3622;1x3;Medium Stone Grey;Grey;146;146;146;0.14;Brick;1
+4211389/3005;1x1;Medium Stone Grey;Grey;146;146;146;0.07;Brick;1
+4211522/6112;1x12;Medium Stone Grey;Grey;146;146;146;0.38;Brick;1
+4211393/3009;1x6;Medium Stone Grey;Grey;146;146;146;0.24;Brick;1
+4211098/3005;1x1;Dark Stone Grey;Grey;101;101;101;0.07;Brick;1
+4211104/3622;1x3;Dark Stone Grey;Grey;101;101;101;0.14;Brick;1
+4211099/3008;1x8;Dark Stone Grey;Grey;101;101;101;0.27;Brick;1
+4211107/6111;1x10;Dark Stone Grey;Grey;101;101;101;0.32;Brick;1
+4211103/3010;1x4;Dark Stone Grey;Grey;101;101;101;0.15;Brick;1
+4211088/3004;1x2;Dark Stone Grey;Grey;101;101;101;0.10;Brick;1
+4211100/3009;1x6;Dark Stone Grey;Grey;101;101;101;0.24;Brick;1
+4211075/2454;1x2x5;Dark Stone Grey;Grey;101;101;101;0.32;Brick;1

@@ -1,5 +1,8 @@
 from PIL import Image
 import numpy as np
+
+
+
 def getIm():    
     im = Image.open('sample_image/test.jpg')
     f_l = int(im.size[0]/150) + 1

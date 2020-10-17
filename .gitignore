@@ -81,7 +81,9 @@ irpa-api/data/logdb_test.sqlite
 .spyproject/
 
 # Jupyter NB Checkpoints
-.ipynb_checkpoints/
+.ipynb_checkpoints/*
+.ipynb_checkpoints
+debug.ipynb
 
 # Mac OS-specific storage files
 .DS_Store

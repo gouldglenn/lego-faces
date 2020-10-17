@@ -1,19 +1,23 @@
+import sys
+
 import cv2
 import jsonpickle
 import numpy as np
-import sys; sys.path = [''] + sys.path
-from src.image_processing.LegoConverter import LegoConverter
+
+sys.path = [""] + sys.path
 from flask import Flask, Response, jsonify, render_template, request, url_for
+
+from src.image_processing.LegoConverter import LegoConverter
 
 app = Flask(__name__)
 
 
-@app.route('/')
+@app.route("/")
 def index():
-    return render_template('index.html', **{'message': 'welcome to legofaces'})
+    return render_template("index.html", **{"message": "welcome to legofaces"})
 
 
-@app.route('/api/process_image', methods=['POST'])
+@app.route("/api/process_image", methods=["POST"])
 def process_image():
     r = request
     # convert string of image data to uint8
@@ -24,7 +28,7 @@ def process_image():
     processed_imaged = converter.image_to_bricks(150)
 
     response = {
-        'message': 'image received. size={}x{}'.format(img.shape[1], img.shape[0])
+        "message": "image received. size={}x{}".format(img.shape[1], img.shape[0])
     }
     # encode response using jsonpickle
     response_pickled = jsonpickle.encode(response)
@@ -33,8 +37,8 @@ def process_image():
 
 
 with app.test_request_context():
-    print(url_for('index'))
-    print(url_for('process_image'))
+    print(url_for("index"))
+    print(url_for("process_image"))
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run(debug=True)

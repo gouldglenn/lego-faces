@@ -9,3 +9,20 @@
     - processed_image_rgb_display: the processed image but having the initial pixels as the original image (used to display in the website)
 
 
+### How to call the image transformation API ?
+Client side code
+```
+import cv2
+
+url = 'http://127.0.0.1:5000/api/process_image'
+
+content_type = 'image/jpeg'
+headers = {'content-type': content_type}
+
+img = cv2.imread('sample_image/test.jpg')
+# encode image as jpeg
+_, img_encoded = cv2.imencode('.jpg', img)
+
+r = requests.post(url, data=img_encoded.tostring(), headers=headers)
+print(r.content)
+```

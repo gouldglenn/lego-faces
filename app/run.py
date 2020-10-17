@@ -1,5 +1,9 @@
-from flask import Flask, jsonify, render_template, request, url_for
-from PIL import Image
+import cv2
+import jsonpickle
+import numpy as np
+import sys; sys.path = [''] + sys.path
+from src.image_processing.LegoConverter import LegoConverter
+from flask import Flask, Response, jsonify, render_template, request, url_for
 
 app = Flask(__name__)
 
@@ -11,10 +15,21 @@ def index():
 
 @app.route('/api/process_image', methods=['POST'])
 def process_image():
-    file = request.files['image']
-    # Read the image via file.stream
-    img = Image.open(file.stream)
-    return jsonify({'msg': 'success', 'size': [img.width, img.height]})
+    r = request
+    # convert string of image data to uint8
+    nparr = np.frombuffer(r.data, np.uint8)
+    # decode image
+    img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+    converter = LegoConverter(img)
+    processed_imaged = converter.image_to_bricks(150)
+
+    response = {
+        'message': 'image received. size={}x{}'.format(img.shape[1], img.shape[0])
+    }
+    # encode response using jsonpickle
+    response_pickled = jsonpickle.encode(response)
+
+    return Response(response=response_pickled, status=200, mimetype="application/json")
 
 
 with app.test_request_context():

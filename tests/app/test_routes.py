@@ -1,6 +1,5 @@
+import io
 import json
-
-import cv2
 
 from app.run import app
 
@@ -15,17 +14,42 @@ def test_index():
     assert b'welcome to legofaces' in response.data
 
 
-def test_process_image():
+def test_process_image_get():
+    """
+    Check that we correctly the upload page
+    """
+    r = app.test_client().get('/api/process_image')
+    assert r.status_code == 200
+
+
+def test_process_image_post():
     """
     check that our process image endpoint
     correctly returns the image sizes
     """
-    img = cv2.imread('sample_image/test.jpg')
-    _, img_encoded = cv2.imencode('.jpg', img)
-    r = app.test_client().post(
-        '/api/process_image',
-        headers={'content-type': 'image/jpeg'},
-        data=img_encoded.tostring(),
-    )
+    image_name = 'sample_image/test.jpg'
+    data = {'file': (open(image_name, 'rb'), image_name)}
+    response = app.test_client().post('/api/process_image', data=data)
+    assert response.status_code == 200
+    assert 'image received.' in json.loads(response.data)['message']
+
+
+def test_upload_wrong_file():
+    """
+    Check we reload the upload page if the file has not an authorized extension
+    """
+    image_name = 'foo.jpg'
+    data = {'file': (io.BytesIO(b'some random data'), image_name)}
+    response = app.test_client().post('/api/process_image', data=data)
+    assert response.status_code == 200
+    assert b'wrong file' in response.data
+
+
+def test_get_upload_image():
+    """
+    Check that the upload page is correctly loaded
+    """
+    r = app.test_client().get('/api/process_image')
     assert r.status_code == 200
-    assert json.loads(r.data)['message'] == 'image received. size=1280x960'
+    # Do we have a form to upload a file ?
+    assert b'<form method="POST' in r.data

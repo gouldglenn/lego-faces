@@ -1,3 +1,18 @@
+### How to run the app ? 
+First install the project as a package:
+```
+pip3 install -e .
+```
+Then add the entrypoint to env variables
+```
+export FLASK_APP=app/run.py 
+```
+Run the project
+```
+flask run
+```
+
+
 ### How to transform an image ?
 
 - Load an image in a 3D numpy array

@@ -11,8 +11,6 @@ app = Flask(__name__)
 sys.path = [''] + sys.path
 
 
-sys.path = [''] + sys.path
-
 
 @app.route('/')
 def index():

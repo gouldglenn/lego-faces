@@ -74,6 +74,9 @@ class LegoConverter:
 
     @staticmethod
     def filter_dict_with_palette(palette='Blue'):
+        uu_palettes = LEGO_COLORS.family_color.unique()
+        if palette not in uu_palettes:
+            palette = 'Blue'
         return LEGO_COLORS[LEGO_COLORS.family_color == palette]
 
     def image_to_bricks(self, lego_pieces_width, palette='Blue'):

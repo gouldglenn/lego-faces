@@ -25,7 +25,7 @@ def process_image() -> Response:
     # decode image
     img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
     converter = LegoConverter(img)
-    processed_image = converter.image_to_bricks(150)
+    processed_image = converter.build_transformed_image(150)
 
     response = {
         'data': processed_image,

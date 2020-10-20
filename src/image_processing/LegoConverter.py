@@ -17,6 +17,12 @@ class LegoConverter:
         self.y_orig, self.x_orig = original_image.shape[:2]
         self.original_image_shape = (self.x_orig, self.y_orig)
 
+        self.transformed_image = None
+        self.lego_pieces_array = None
+        self.displayed_image = None
+        self.active_palette = None
+        self.brick_id_to_size = None
+
     # TODO: implement this function
     def load_image(self, image_id: int, connection_string: str):
         """
@@ -72,16 +78,32 @@ class LegoConverter:
     def min_distance_id(array, lego_colors):
         return np.argmin(np.sqrt((np.sum(array - lego_colors, axis=1) ** 2)))
 
-    @staticmethod
-    def filter_dict_with_palette(palette='Blue'):
+    def filter_dict_with_palette(self, palette='Blue'):
         uu_palettes = LEGO_COLORS.family_color.unique()
         if palette not in uu_palettes:
             palette = 'Blue'
-        return LEGO_COLORS[LEGO_COLORS.family_color == palette]
 
-    def image_to_bricks(self, lego_pieces_width, palette='Blue'):
-        lego_colors_active = LegoConverter.filter_dict_with_palette(palette)
-        lego_colors_active_array = lego_colors_active[['R', 'G', 'B']].values
+        filtered_bricks = (
+            LEGO_COLORS[LEGO_COLORS.family_color == palette]
+        )
+
+        filtered_bricks_dedup = (
+            filtered_bricks
+            .drop_duplicates(subset=['R', 'G', 'B'])[['R', 'G', 'B']]
+            .values
+        )
+
+        brick_id_to_sizes = (
+            filtered_bricks
+            .groupby('exact_color')['size', 'Price']
+            .agg(list).to_dict(orient='records')
+        )
+
+        self.brick_id_to_size = brick_id_to_sizes
+        return filtered_bricks_dedup
+
+    def build_transformed_image(self, lego_pieces_width, palette='Blue'):
+        lego_colors_active = self.filter_dict_with_palette(palette)
 
         reshaped_image = self.reduce_resolution(
             lego_pieces_width=lego_pieces_width)
@@ -90,24 +112,28 @@ class LegoConverter:
             LegoConverter.min_distance_id,
             2,
             reshaped_image,
-            lego_colors=lego_colors_active_array,
+            lego_colors=lego_colors_active,
         )
 
         processed_image_rgb = np.apply_along_axis(
             LegoConverter.min_distance_rgb,
             2,
             reshaped_image,
-            lego_colors=lego_colors_active_array,
+            lego_colors=lego_colors_active,
         )
 
-        processed_image_rgb_display = self.return_to_original_resolution(
-            processed_image_rgb
-        )
+        self.active_palette = lego_colors_active
+        self.transformed_image = processed_image_rgb
+        self.lego_pieces_array = processed_image_ids
 
-        dict_results = {
-            'ids': processed_image_ids,
-            'processed_image_rgb': processed_image_rgb,
-            'processed_image_rgb_display': processed_image_rgb_display,
-        }
+    def build_display_image(self):
+        if self.transformed_image is None:
+            return None
+        else:
+            processed_image_rgb_display = self.return_to_original_resolution(
+                self.transformed_image
+            )
+        self.displayed_image = processed_image_rgb_display
 
-        return dict_results
+    def transformed_image_to_basket(self):
+        pass

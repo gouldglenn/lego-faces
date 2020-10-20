@@ -96,7 +96,7 @@ def test_image_to_bricks(legoconverter):
     the processed image displaying the lego result
     and the processed image with the image to display
     """
-    res = legoconverter.image_to_bricks(lego_bricks_width)
+    res = legoconverter.build_transformed_image(lego_bricks_width)
     assert res.get('processed_image_rgb').shape[1] == lego_bricks_width
     assert np.sum(res['ids']) > 0
     assert np.sum(res['processed_image_rgb']) > 0

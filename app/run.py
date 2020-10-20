@@ -14,7 +14,7 @@ from src.image_processing.LegoConverter import LegoConverter
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 2048 * 2048
 app.config['UPLOAD_EXTENSIONS'] = ['.jpg', '.png', '.gif']
-app.config['UPLOAD_PATH'] = 'data/uploads'
+app.config['UPLOAD_PATH'] = 'data/uploads/'
 
 
 @app.route('/')

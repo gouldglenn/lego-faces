@@ -1,9 +1,80 @@
-<body>
-<!-- The id 'vm' is just for consistency - it can be anything you want -->
-    <div id="vm">
-        <p>{{ message }}</p>
-        <p>[[ message ]]</p>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
-    <script src="{{ url_for('static', filename='index.js') }}"></script>
-</body>
+<!DOCTYPE HTML>
+
+<html>
+	<head>
+		<title>Lego-faces</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="static/assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="static/assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header" class="alt">
+						<span class="logo"><img src="static/images/logo.svg" alt="" /></span>
+						<h1>Lego Bouenz</h1>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul>
+							<li><a href="/process_image" class="active">Convert picture to Lego&copy;</a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Introduction -->
+							<section id="intro" class="main">
+								<div class="spotlight">
+									<div class="content">
+										<header class="major">
+											<h2>Présentation du service</h2>
+										</header>
+										<p style="text-align:justify">Charger une image à partir de laquelle vous souhaitez
+										créer votre tableau en Lego&copy;.
+										L'application générera l'image tranformée en fonction de la
+										palette de couleur choisie et un fichier pdf contenant la liste
+										des briques Lego&copy; à commander</p>
+										<ul class="actions">
+											<li><a href="/process_image" class="button">Démarrer</a></li>
+										</ul>
+									</div>
+									<span class="image"><img src="static/images/legos.jpg" alt="" /></span>
+								</div>
+							</section>
+
+
+				<!-- Footer -->
+					<footer id="footer">
+						<section>
+							<h2>contact</h2>
+							<dl class="alt">
+								<dt>Email</dt>
+								<dd><a href="bouenzteam@gmail.com">bouenzteam@gmail.com</a></dd>
+							</dl>
+							<ul class="icons">
+								<li><a href="https://twitter.com/RaphaelVignes" class="icon brands fa-twitter alt"><span class="label">Twitter</span></a></li>
+							</ul>
+						</section>
+						<p class="copyright">&copy; Bouenz Team</p>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="static/assets/js/jquery.min.js"></script>
+			<script src="static/assets/js/jquery.scrollex.min.js"></script>
+			<script src="static/assets/js/jquery.scrolly.min.js"></script>
+			<script src="static/assets/js/browser.min.js"></script>
+			<script src="static/assets/js/breakpoints.min.js"></script>
+			<script src="static/assets/js/util.js"></script>
+			<script src="static/assets/js/main.js"></script>
+
+	</body>
+</html>

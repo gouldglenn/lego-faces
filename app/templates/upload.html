@@ -1,17 +1,72 @@
-<!doctype html>
+<!DOCTYPE HTML>
+<!--
+	Stellar by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
 <html>
-  <head>
-    <title>File Upload</title>
-  </head>
-  <body>
-    <h1>File Upload</h1>
-    <form method="POST" action="" enctype="multipart/form-data">
-      <p><input type="file" name="file"></p>
-      <p><input type="submit" value="Submit"></p>
-    </form>
-    <hr>
-    {% for file in files %}
-      <img src="{{ url_for('upload', filename=file) }}" style="width: 64px">
-    {% endfor %}
-  </body>
+	<head>
+		<title>Charger une image</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="static/assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="static/assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="/">Accueil</a>
+						<h1>Charger une image</h1>
+						<p>Charger une image au format: PNG, GIF, JPG</p>
+					</header>
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Content -->
+							<section id="content" class="main">
+								    <h1>Chargement de fichier</h1>
+    								<form method="POST" action="" enctype="multipart/form-data">
+      									<p><input type="file" name="file"></p>
+										<p><input type="submit" value="Submit"></p>
+    								</form>
+    								<hr>
+    									{% for file in files %}
+      									<img src="{{ url_for('upload', filename=file) }}" style="width: 64px">
+									    {% endfor %}
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<section>
+							<h2>contact</h2>
+							<dl class="alt">
+								<dt>Email</dt>
+								<dd><a href="bouenzteam@gmail.com">bouenzteam@gmail.com</a></dd>
+							</dl>
+							<ul class="icons">
+								<li><a href="https://twitter.com/RaphaelVignes" class="icon brands fa-twitter alt"><span class="label">Twitter</span></a></li>
+							</ul>
+						</section>
+						<p class="copyright">&copy; Bouenz Team</p>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="static/assets/js/jquery.min.js"></script>
+			<script src="static/assets/js/jquery.scrollex.min.js"></script>
+			<script src="static/assets/js/jquery.scrolly.min.js"></script>
+			<script src="static/assets/js/browser.min.js"></script>
+			<script src="static/assets/js/breakpoints.min.js"></script>
+			<script src="static/assets/js/util.js"></script>
+			<script src="static/assets/js/main.js"></script>
+
+	</body>
 </html>

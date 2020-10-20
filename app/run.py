@@ -14,7 +14,7 @@ from src.image_processing.LegoConverter import LegoConverter
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 2048 * 2048
 app.config['UPLOAD_EXTENSIONS'] = ['.jpg', '.png', '.gif']
-app.config['UPLOAD_PATH'] = 'data/uploads'
+app.config['UPLOAD_PATH'] = 'data/uploads/'
 
 
 @app.route('/')
@@ -27,7 +27,7 @@ def too_large(e):
     return 'File is too large', 413
 
 
-@app.route('/api/process_image', methods=['POST', 'GET'])
+@app.route('/process_image', methods=['POST', 'GET'])
 def process_image() -> Response:
     if request.method == 'POST':
         uploaded_file = request.files['file']
@@ -56,7 +56,7 @@ def process_image() -> Response:
     return render_template('upload.html', files=files)
 
 
-@app.route('/api/uploads/<filename>', methods=['GET'])
+@app.route('/uploads/<filename>', methods=['GET'])
 def upload(filename):
     try:
         return send_from_directory(

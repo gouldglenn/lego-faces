@@ -27,7 +27,7 @@ def test_process_image_post(client):
     """
     image_name = 'sample_image/test.jpg'
     data = {'file': (open(image_name, 'rb'), image_name)}
-    response = client.post('/api/process_image', data=data)
+    response = client.post('/process_image', data=data)
     assert response.status_code == 302
 
 
@@ -37,7 +37,7 @@ def test_upload_wrong_file(client):
     """
     image_name = 'foo.jpg'
     data = {'file': (io.BytesIO(b'some random data'), image_name)}
-    response = client.post('/api/process_image', data=data)
+    response = client.post('/process_image', data=data)
     assert response.status_code == 400
     assert b'Invalid image' in response.data
 

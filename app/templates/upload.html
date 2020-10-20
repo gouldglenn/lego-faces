@@ -9,8 +9,9 @@
       <p><input type="file" name="file"></p>
       <p><input type="submit" value="Submit"></p>
     </form>
-      <div id="upload message">
-        <p>{{ message }}</p>
-    </div>
+    <hr>
+    {% for file in files %}
+      <img src="{{ url_for('upload', filename=file) }}" style="width: 64px">
+    {% endfor %}
   </body>
 </html>

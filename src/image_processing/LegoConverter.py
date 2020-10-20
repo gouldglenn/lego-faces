@@ -84,8 +84,7 @@ class LegoConverter:
         lego_colors_active_array = lego_colors_active[['R', 'G', 'B']].values
 
         reshaped_image = self.reduce_resolution(
-            lego_pieces_width=lego_pieces_width
-        )
+            lego_pieces_width=lego_pieces_width)
 
         processed_image_ids = np.apply_along_axis(
             LegoConverter.min_distance_id,
@@ -110,5 +109,5 @@ class LegoConverter:
             'processed_image_rgb': processed_image_rgb,
             'processed_image_rgb_display': processed_image_rgb_display,
         }
-
+        #  should return the processed image and generate the bricks pdf
         return dict_results

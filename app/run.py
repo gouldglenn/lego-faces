@@ -7,14 +7,13 @@ from flask import (Flask, Response, redirect, render_template, request,
 from PIL import Image
 from werkzeug.exceptions import abort
 from werkzeug.utils import secure_filename
-
 from app.utils import validate_image
 from src.image_processing.LegoConverter import LegoConverter
 
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 2048 * 2048
 app.config['UPLOAD_EXTENSIONS'] = ['.jpg', '.png', '.gif']
-app.config['UPLOAD_PATH'] = 'data/uploads'
+app.config['UPLOAD_PATH'] = 'data/uploads/'
 
 
 @app.route('/')
@@ -58,8 +57,9 @@ def process_image() -> Response:
 
 @app.route('/uploads/<filename>', methods=['GET'])
 def upload(filename):
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        app.config['UPLOAD_PATH'])
     try:
-        return send_from_directory(
-            app.config['UPLOAD_PATH'], secure_filename(filename))
+        return send_from_directory(root, secure_filename(filename))
     except FileNotFoundError:
         abort(404)

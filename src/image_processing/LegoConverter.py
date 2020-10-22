@@ -109,5 +109,5 @@ class LegoConverter:
             'processed_image_rgb': processed_image_rgb,
             'processed_image_rgb_display': processed_image_rgb_display,
         }
-
+        #  should return the processed image and generate the bricks pdf
         return dict_results

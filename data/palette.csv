@@ -21,7 +21,7 @@
 300523/3005;1x1;Bright Blue;Blue;35;95;174;0.07;Brick;1
 300923/3009;1x6;Bright Blue;Blue;35;95;174;0.24;Brick;1
 301023/3010;1x4;Bright Blue;Blue;35;95;174;0.15;Brick;1
-6004943/3004;1x2;Dark Azure;Blue;56;131;173;0.1;Brick;1
+6004943/3004;1x2;Dark Azure;Blue;56;131;173;0.1;Brick;0
 4619652/3005;1x1;Medium Azure;Blue;96;161;187;0.07;Brick;1
 6036238/3010;1x4;Medium Azure;Blue;96;161;187;0.15;Brick;1
 6092674/3004;1x2;Medium Azure;Blue;96;161;187;0.1;Brick;1
@@ -32,8 +32,8 @@
 4249891/3004;1x2;Earth Blue;Blue;36;61;102;0.1;Brick;1
 4264569/3010;1x4;Earth Blue;Blue;36;61;102;0.15;Brick;1
 4255413/3005;1x1;Earth Blue;Blue;36;61;102;0.07;Brick;1
-6217659/3004;1x2;Bright Bluish Green;Blue;38;167;164;0.1;Brick;1
-6213783/3622;1x4;Bright Bluish Green;Blue;38;167;164;0.15;Brick;1
+6217659/3004;1x2;Bright Bluish Green;Blue;38;167;164;0.1;Brick;0
+6213783/3622;1x4;Bright Bluish Green;Blue;38;167;164;0.15;Brick;0
 6084028/3005;1x1;Medium Lilac;Lilac;89;67;144;0.07;Brick;1
 6104154/3004;1x2;Medium Lilac;Lilac;89;67;144;0.1;Brick;1
 4651903/3005;1x2;Medium Lavender;Lilac;140;97;162;0.07;Brick;1

@@ -1,5 +1,6 @@
 import cv2
 import numpy as np
+from bisect import bisect_right
 
 from config.lego_variables import LEGO_BRICK_RATIO, LEGO_COLORS
 
@@ -22,18 +23,8 @@ class LegoConverter:
         self.displayed_image = None
         self.active_palette = None
         self.brick_id_to_size = None
-
-    # TODO: implement this function
-    def load_image(self, image_id: int, connection_string: str):
-        """
-        Loads an image from a remote server /
-        remote file storage facility / remote URL
-        :param image_id:
-        :param connection_string:
-        :return: a 3D numpy array containing RGB
-        channels for the image to be processed
-        """
-        pass
+        self.unique_colors = None
+        self.lego_index_to_rgb = None
 
     def reduce_resolution(self, lego_pieces_width: int):
         """
@@ -83,23 +74,29 @@ class LegoConverter:
         if palette not in uu_palettes:
             palette = 'Blue'
 
-        filtered_bricks = (
-            LEGO_COLORS[LEGO_COLORS.family_color == palette]
-        )
-
-        filtered_bricks_dedup = (
-            filtered_bricks
-            .drop_duplicates(subset=['R', 'G', 'B'])[['R', 'G', 'B']]
-            .values
-        )
+        filtered_palette = LEGO_COLORS[LEGO_COLORS.family_color == palette]
 
         brick_id_to_sizes = (
-            filtered_bricks
+            filtered_palette
             .groupby('exact_color')['size', 'Price']
-            .agg(list).to_dict(orient='records')
+            .agg(list)  # .to_dict(orient='records')
         )
 
+        brick_color_rgb = (
+            filtered_palette
+            .drop_duplicates(subset=['R', 'G', 'B'])
+            .set_index('exact_color')  # .to_dict(orient='records')
+        )
+
+        brick_sizes_rgb = brick_id_to_sizes.merge(brick_color_rgb[['R', 'G', 'B']], on='exact_color')
+        brick_sizes_rgb['color'] = brick_sizes_rgb.index
+
+        filtered_bricks_dedup = brick_sizes_rgb[['R', 'G', 'B']].values
+
+        brick_id_to_sizes = brick_sizes_rgb[['color', 'size', 'Price']].to_dict(orient='records')
+
         self.brick_id_to_size = brick_id_to_sizes
+
         return filtered_bricks_dedup
 
     def build_transformed_image(self, lego_pieces_width, palette='Blue'):
@@ -125,6 +122,8 @@ class LegoConverter:
         self.active_palette = lego_colors_active
         self.transformed_image = processed_image_rgb
         self.lego_pieces_array = processed_image_ids
+        self.unique_colors = np.unique(processed_image_ids)
+        self.map_lego_pieces_id_to_lego_color()
 
     def build_display_image(self):
         if self.transformed_image is None:
@@ -135,5 +134,143 @@ class LegoConverter:
             )
         self.displayed_image = processed_image_rgb_display
 
+    def map_lego_pieces_id_to_lego_color(self):
+        index_col_dict = {}
+        for u in self.unique_colors:
+            i_where, j_where = np.where(self.lego_pieces_array == u)
+            i, j = i_where[0], j_where[0]
+            rgb = self.transformed_image[i, j, :]
+            index_col_dict[u] = list(rgb)
+        self.lego_index_to_rgb = index_col_dict
+
+    def retrieve_technical_columns_from_image(self, row_colors):
+        """
+        Computes three elements:
+        - The absolute index in the image row at every breakpoint
+        - The value of the color before every breakpoint
+        - The number of bricks to use for the color before every breakpoint
+        :param row_colors: One row of the transformed image
+        :return: Three technical columns used to divide the transformed image into lego bricks
+        """
+        row_length = self.transformed_image.shape[1]
+        breakpoint_index = np.argwhere(np.abs(np.diff(row_colors)) > 0).ravel()
+        nb_breakpoints = len(breakpoint_index)
+        row_breakpoints_index = np.insert(breakpoint_index, nb_breakpoints, row_length - 1)
+
+        row_number_bricks_by_color = np.diff(np.unique(np.insert(row_breakpoints_index + 1, 0, 0)))
+
+        row_breakpoint_values = row_colors[row_breakpoints_index]
+
+        assert row_number_bricks_by_color.sum() == row_length
+
+        return row_number_bricks_by_color, row_breakpoint_values, row_breakpoints_index
+
+    def initialize_lego_bricks_basket(self):
+        """
+        Sets the lego_pieces_basket attribute
+        :return: None
+        """
+        current_pieces = {
+            u: {
+                x: 0 for x in self.brick_id_to_size[u].get('size')}
+            for u in self.unique_colors
+        }
+
+        return current_pieces
+
+    # TODO: create some tests on the resulting_row varialbe (to compare transformed image to lego image)
+    def add_pieces_to_basket(self,
+                             row_number_bricks_by_color,
+                             row_breakpoint_values,
+                             row_breakpoints_index,
+                             current_pieces,
+                             current_price
+                             ):
+        """
+        Updates the current_pieces (basket of pieces) and current_price after processing one row of the
+        transformed image using technical information in this row (provided as parameters, see below)
+        :param row_number_bricks_by_color:
+        :param row_breakpoint_values:
+        :param row_breakpoints_index:
+        :param current_pieces:
+        :param current_price:
+        :return: Updated price and dictionary (basket of pieces) after processing the row
+        """
+        # resulting_row = []
+        row_location = 0  # Index of the row that we have filled with bricks
+        color_iterator_index = 0  # Index of the breakpoint in the row that we have covered
+        horizontal_shape = row_breakpoints_index[-1]
+        while row_location < horizontal_shape:
+            index = row_breakpoint_values[color_iterator_index]
+            number = row_number_bricks_by_color[color_iterator_index]
+            keep_cutting = True
+            sizes = self.brick_id_to_size[index].get('size')
+            prices = self.brick_id_to_size[index].get('Price')
+            remaining_pieces = number
+            i = 0
+
+            while keep_cutting:
+
+                try:
+                    cut_candidate_index = np.argwhere(sizes <= remaining_pieces).ravel()[0]
+                    cut_candidate = sizes[cut_candidate_index]
+                    price_candidate = prices[cut_candidate_index]
+                    candidate_pieces = remaining_pieces // cut_candidate
+                    increment_pieces = candidate_pieces * cut_candidate
+
+                except IndexError:  # An error is raised typically when the lego color has no size equal to 1
+                    cut_candidate_index = -1
+                    cut_candidate = sizes[cut_candidate_index]
+                    price_candidate = prices[cut_candidate_index]
+                    candidate_pieces = 1
+                    increment_pieces = candidate_pieces * cut_candidate
+
+                row_location += increment_pieces
+                current_pieces[index][cut_candidate] = current_pieces[index][cut_candidate] + candidate_pieces
+                current_price += candidate_pieces * price_candidate
+
+                remaining_pieces -= increment_pieces
+                keep_cutting = remaining_pieces > 0
+
+                color_iterator_index = bisect_right(row_breakpoints_index, row_location)
+
+                # rgb_append = self.lego_index_to_rgb.get(index)
+                # resulting_row += rgb_append * increment_pieces  # RGB broadcasting by number of pieces
+                i += 1
+
+        # TODO : do not force the resulting row to be equal to image size
+        # resulting_row = np.array(resulting_row).reshape((1, -1, 3))[:, :horizontal_shape, :]
+        return current_pieces, current_price  # resulting_row
+
     def transformed_image_to_basket(self):
-        pass
+        """
+        Creates a Lego Basket out of the transformed image using the colors selected by the user
+        :return: The LegoBasket and
+        """
+        current_pieces = self.initialize_lego_bricks_basket()
+        price = 0
+        for row in self.lego_pieces_array:
+            numbers, values, index = self.retrieve_technical_columns_from_image(row)
+
+            current_pieces, price = self.add_pieces_to_basket(
+                numbers,
+                values,
+                index + 1,
+                current_pieces,
+                price
+            )
+
+        return current_pieces, price
+
+    @staticmethod
+    def count_pixels_in_lego_basket(dict_pieces):
+        """
+        Given a Lego Basket,
+        :param dict_pieces:
+        :return:
+        """
+        all_pixels = 0
+        for k, v in dict_pieces.items():
+            for kk, vv in v.items():
+                all_pixels += kk * vv
+        return all_pixels

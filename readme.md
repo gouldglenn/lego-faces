@@ -13,31 +13,26 @@ flask run
 ```
 
 
-### How to transform an image ?
+### How the image is transformed ?
 
-- Load an image in a 3D numpy array
-- Create a LegoConverter 
-- Call the  image_to_bricks function by inputting the number of bricks you need in the X axis (i.e width)
+- The image is loaded in a 3D numpy array
+- A LegoConverter is created
+- Legoconverter.image_to_bricks function is called with the number of bricks in the X axis (i.e width)
 - A dictionnary is returned:
     - ids: 2D array with the brick ids
     - processed_image_rgb: the processed image with one pixel = one lego brick (used to compute the basket of pieces)
     - processed_image_rgb_display: the processed image but having the initial pixels as the original image (used to display in the website)
-
+- The called route only returns processed_image_rgb_display
 
 ### How to call the image transformation API ?
 Client side code
 ```
-import cv2
+import io
 
-url = 'http://127.0.0.1:5000/api/process_image'
 
-content_type = 'image/jpeg'
-headers = {'content-type': content_type}
+data = {'file': (io.BytesIO(b'some random data'), image_name)}
+response = client.post('/api/process_image', data=data)
+r = client.get('/api/process_image') #  to create the route with your image name
+r = client.get('/api/uploads/<image_name.jpg>)' #  you can load the image as byte stream
 
-img = cv2.imread('sample_image/test.jpg')
-# encode image as jpeg
-_, img_encoded = cv2.imencode('.jpg', img)
-
-r = requests.post(url, data=img_encoded.tostring(), headers=headers)
-print(r.content)
 ```

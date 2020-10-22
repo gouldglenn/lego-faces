@@ -17,7 +17,7 @@ def test_index(client):
     """
     response = client.get('/')
     assert response.status_code == 200
-    assert b'welcome to legofaces' in response.data
+    assert b'Lego Bouenz' in response.data
 
 
 def test_process_image_post(client):
@@ -46,7 +46,7 @@ def test_process_image_get(client):
     """
     Check that the upload page is correctly loaded
     """
-    r = client.get('/api/process_image')
+    r = client.get('/process_image')
     assert r.status_code == 200
     # Do we have a form to upload a file ?
     assert b'<form method="POST' in r.data

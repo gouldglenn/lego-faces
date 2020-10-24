@@ -84,7 +84,8 @@ class LegoConverter:
         lego_colors_active_array = lego_colors_active[['R', 'G', 'B']].values
 
         reshaped_image = self.reduce_resolution(
-            lego_pieces_width=lego_pieces_width)
+            lego_pieces_width=lego_pieces_width
+        )
 
         processed_image_ids = np.apply_along_axis(
             LegoConverter.min_distance_id,

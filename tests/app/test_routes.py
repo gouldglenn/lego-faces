@@ -1,6 +1,7 @@
 import io
 
 import pytest
+from google.cloud import datastore
 
 from app.run import app
 
@@ -20,15 +21,21 @@ def test_index(client):
     assert b'Lego Bouenz' in response.data
 
 
-def test_process_image_post(client):
+@pytest.mark.skip(reason='requires a running datastore')
+def test_process_image_emulator(client):
     """
-    check that our process image endpoint
-    correctly returns the transformed image
+    check that the processed file is correctly
+    stored in datastore. ! Requires the gcloud
+    datastore emulator to be running
     """
     image_name = 'sample_image/test.jpg'
     data = {'file': (open(image_name, 'rb'), image_name)}
     response = client.post('/process_image', data=data)
     assert response.status_code == 302
+    #  is the image stored in datastore ?
+    datastore_client = datastore.Client()
+    query = datastore_client.query(kind='processed_image')
+    assert len(list(query.fetch())) > 0
 
 
 def test_upload_wrong_file(client):
@@ -41,7 +48,7 @@ def test_upload_wrong_file(client):
     assert response.status_code == 400
     assert b'Invalid image' in response.data
 
-
+@pytest.mark.skip(reason='requires a running datastore')
 def test_process_image_get(client):
     """
     Check that the upload page is correctly loaded

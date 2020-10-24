@@ -7,3 +7,6 @@ Pillow
 opencv-python==4.2.0.32
 pandas
 pytest-mock
+google-cloud-storage
+google-cloud-datastore
+gunicorn

@@ -1,0 +1,21 @@
+runtime: python38 # or python37 for Python 3.7
+
+instance_class: B1
+
+manual_scaling:
+  instances: 1
+
+env_variables:
+  BUCKET_NAME: "sturdy-lore-266514.appspot.com"
+
+handlers:
+# Matches requests to /images/... to files in static/images/...
+- url: /images
+  static_dir: app/static/images
+- url: /assets
+  static_dir: app/static/assets
+
+- url: /.*
+  secure: always
+  redirect_http_response_code: 301
+  script: auto

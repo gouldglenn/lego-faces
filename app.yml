@@ -4,9 +4,11 @@ instance_class: B1
 
 manual_scaling:
   instances: 1
+  
+entrypoint: gunicorn -b :$PORT app.run:app
 
 env_variables:
-  BUCKET_NAME: "sturdy-lore-266514.appspot.com"
+  DATASTORE_DATASET: "sturdy-lore-266514"
 
 handlers:
 # Matches requests to /images/... to files in static/images/...

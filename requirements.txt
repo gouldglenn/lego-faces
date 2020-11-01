@@ -10,3 +10,5 @@ pytest-mock
 google-cloud-storage
 google-cloud-datastore
 gunicorn
+firebase-admin
+pyrebase

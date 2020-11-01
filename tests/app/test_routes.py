@@ -48,6 +48,7 @@ def test_upload_wrong_file(client):
     assert response.status_code == 400
     assert b'Invalid image' in response.data
 
+
 @pytest.mark.skip(reason='requires a running datastore')
 def test_process_image_get(client):
     """
